@@ -1,0 +1,6 @@
+export enum Categorie {
+  PLAT = 'PLAT',
+  BOISSON = 'BOISSON',
+  ACCOMPAGNEMENT = 'ACCOMPAGNEMENT',
+  DESSERT = 'DESSERT'
+}

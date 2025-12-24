@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm sticky-top">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" routerLink="/">
+      <i class="bi bi-cup-straw fs-3 text-danger me-2"></i>
+      <span class="fw-bold fs-4">Fast<span class="text-danger">Food</span></span>
+    </a>
+
+    <!-- Bouton mobile -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenu principal -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Barre de recherche -->
+      <form class="d-flex mx-auto my-3 my-lg-0 col-lg-5">
+        <div class="input-group">
+          <span class="input-group-text bg-light border-0">
+            <i class="bi bi-search text-muted"></i>
+          </span>
+          <input class="form-control border-0 bg-light" type="search" placeholder="Rechercher un menu..." aria-label="Rechercher un menu">
+        </div>
+      </form>
+
+      <!-- Liens de navigation -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item me-3">
+          <a class="nav-link fw-500" routerLink="/" routerLinkActive="active">Accueil</a>
+        </li>
+        <li class="nav-item me-3">
+          <a class="nav-link fw-500" routerLink="/menus" routerLinkActive="active">Menus</a>
+        </li>
+        <li class="nav-item me-3">
+          <a class="nav-link fw-500" routerLink="/contact" routerLinkActive="active">Contact</a>
+        </li>
+      </ul>
+
+      <!-- Section Auth + Panier -->
+      <div class="d-flex align-items-center ms-lg-3">
+        <!-- Panier -->
+        <a class="nav-link position-relative me-3" routerLink="/panier" aria-label="Voir le panier">
+          <i class="bi bi-cart2 fs-5 text-dark"></i>
+          <span class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+
+        <!-- Version NON connecté -->
+        <div class="d-flex">
+            <a routerLink="/login" class="btn btn-outline-primary btn-sm me-2">Connexion</a>
+            <a routerLink="/register" class="btn btn-primary btn-sm">Inscription</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

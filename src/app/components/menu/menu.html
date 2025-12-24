@@ -1,0 +1,69 @@
+<div class="menu-container">
+  <!-- Header -->
+  <div class="menu-header text-center animate__animated animate__fadeIn">
+    <h1 class="menu-title">Nos Délicieux Menus</h1>
+    <p class="menu-subtitle">Découvrez nos spécialités préparées avec amour</p>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="loading-text">Préparation de nos meilleurs menus...</p>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="error && !isLoading" class="error-container animate__animated animate__shakeX">
+    <div class="alert alert-danger">
+      {{ error }}
+      <button *ngIf="error.includes('session')" class="btn btn-sm btn-danger mt-2" (click)="loadMenus()">
+        <i class="bi bi-arrow-clockwise"></i> Réessayer
+      </button>
+    </div>
+  </div>
+
+  <!-- Menus -->
+  <div *ngIf="!isLoading && !error" class="menu-grid">
+    <!-- Message si aucun menu -->
+    <div *ngIf="menus.length === 0" class="no-menus animate__animated animate__fadeIn">
+      <div class="empty-state">
+        <i class="bi bi-emoji-frown empty-icon"></i>
+        <h3>Aucun menu disponible</h3>
+        <p>Nos chefs préparent de nouvelles spécialités. Revenez bientôt !</p>
+      </div>
+    </div>
+
+    <!-- Liste des menus -->
+    <div *ngIf="menus.length > 0" class="row g-4">
+      <div *ngFor="let menu of menus" class="col-md-6 col-lg-4 animate__animated animate__fadeInUp">
+        <div class="card menu-card h-100">
+          <!-- Image avec gestion d'erreur -->
+          <div class="menu-image-container">
+            <img [src]="getImageUrl(menu.image)"
+                 class="card-img-top menu-image"
+                 alt="{{ menu.nom }}"
+                 (error)="handleImageError($event)">
+            <div class="menu-badge">
+              <span class="badge bg-success">{{ menu.categorie }}</span>
+            </div>
+          </div>
+
+          <!-- Contenu -->
+          <div class="card-body">
+            <h5 class="card-title">{{ menu.nom }}</h5>
+            <p class="card-text">{{ menu.description }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="menu-price">
+                <h4 class="text-danger mb-0">{{ menu.prix | currency:'XAF':'symbol-narrow' }}</h4>
+              </div>
+              <button class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-cart-plus me-1"></i> Commander
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

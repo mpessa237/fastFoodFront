@@ -1,0 +1,101 @@
+/* Police moderne */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* Logo stylisé */
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+/* Liens de navigation */
+.nav-link {
+  color: #333 !important;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.nav-link:hover {
+  color: #e74c3c !important;
+  transform: translateY(-1px);
+}
+
+.nav-link.active {
+  color: #e74c3c !important;
+  font-weight: 600;
+}
+
+/* Style des boutons auth */
+.btn-outline-primary {
+  --bs-btn-border-width: 1.5px;
+  --bs-btn-padding-y: 0.3rem;
+  --bs-btn-padding-x: 0.8rem;
+  --bs-btn-font-size: 0.875rem;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.btn-outline-primary:hover {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-primary {
+  --bs-btn-padding-y: 0.3rem;
+  --bs-btn-padding-x: 0.8rem;
+  --bs-btn-font-size: 0.875rem;
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.btn-primary:hover {
+  background-color: #c0392b;
+  border-color: #c0392b;
+}
+
+/* Badge du panier */
+.badge {
+  font-size: 0.65rem;
+  padding: 0.2em 0.4em;
+  transform: translate(-50%, -20%);
+}
+
+/* Ombre légère */
+.shadow-sm {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Effet sticky */
+.sticky-top {
+  z-index: 1020;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Pour les écrans < 992px */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-sm {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .navbar-nav {
+    margin-bottom: 1rem;
+  }
+}

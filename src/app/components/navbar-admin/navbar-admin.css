@@ -1,0 +1,11 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 250px; /* Commence après la sidebar */
+  right: 0;
+  height: 60px;
+  background-color: #fff;
+  border-bottom: 1px solid #dee2e6;
+  z-index: 99;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}

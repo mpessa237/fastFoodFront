@@ -1,0 +1,50 @@
+<aside class="sidebar">
+  <div class="sidebar-header p-3">
+    <h5 class="mb-0">FastFood Admin</h5>
+  </div>
+  <ul class="nav flex-column p-3">
+    <li class="nav-item">
+      <a class="nav-link active" routerLink="/admin/dashboard" routerLinkActive="active">
+        <i class="bi bi-speedometer2 me-2"></i> Tableau de bord
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/orders" routerLinkActive="active">
+        <i class="bi bi-cart-check me-2"></i> Commandes
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/menus" routerLinkActive="active">
+        <i class="bi bi-menu-button-wide me-2"></i> Menus
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/customers" routerLinkActive="active">
+        <i class="bi bi-people me-2"></i> Clients
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/reports" routerLinkActive="active">
+        <i class="bi bi-file-earmark-text me-2"></i> Rapports
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/settings" routerLinkActive="active">
+        <i class="bi bi-gear me-2"></i> Paramètres
+      </a>
+    </li>
+  </ul>
+  <div class="sidebar-footer p-3">
+    <div class="dropdown">
+      <a class="d-flex align-items-center text-decoration-none dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown">
+        <img src="assets/img/default-avatar.jpg" alt="Admin" width="32" height="32" class="rounded-circle me-2">
+        <strong>Admin</strong>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser">
+        <li><a class="dropdown-item" href="#">Profil</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" (click)="logout()">Déconnexion</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>

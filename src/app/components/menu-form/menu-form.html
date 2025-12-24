@@ -1,0 +1,103 @@
+<!-- menu-form.component.html -->
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-white">
+      <h3 class="mb-0">Ajouter un nouveau menu</h3>
+    </div>
+    <div class="card-body">
+      <!-- Message de succès -->
+      <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ successMessage }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <!-- Message d'erreur -->
+      <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ errorMessage }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <form [formGroup]="menuForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+        <!-- Nom -->
+        <div class="mb-3">
+          <label for="nom" class="form-label">Nom du menu <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="nom" formControlName="nom"
+                 [ngClass]="{'is-invalid': menuForm.get('nom')?.invalid && menuForm.get('nom')?.touched}">
+          <div *ngIf="menuForm.get('nom')?.invalid && menuForm.get('nom')?.touched" class="invalid-feedback">
+            <div *ngIf="menuForm.get('nom')?.errors?.['required']">Le nom est requis.</div>
+            <div *ngIf="menuForm.get('nom')?.errors?.['minlength']">Le nom doit faire au moins 3 caractères.</div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+          <textarea class="form-control" id="description" formControlName="description" rows="3"
+                    [ngClass]="{'is-invalid': menuForm.get('description')?.invalid && menuForm.get('description')?.touched}"></textarea>
+          <div *ngIf="menuForm.get('description')?.invalid && menuForm.get('description')?.touched" class="invalid-feedback">
+            <div *ngIf="menuForm.get('description')?.errors?.['required']">La description est requise.</div>
+            <div *ngIf="menuForm.get('description')?.errors?.['minlength']">La description doit faire au moins 10 caractères.</div>
+          </div>
+        </div>
+
+        <!-- Prix -->
+        <div class="mb-3">
+          <label for="prix" class="form-label">Prix (XAF) <span class="text-danger">*</span></label>
+          <input type="number" class="form-control" id="prix" formControlName="prix"
+                 [ngClass]="{'is-invalid': menuForm.get('prix')?.invalid && menuForm.get('prix')?.touched}">
+          <div *ngIf="menuForm.get('prix')?.invalid && menuForm.get('prix')?.touched" class="invalid-feedback">
+            <div *ngIf="menuForm.get('prix')?.errors?.['required']">Le prix est requis.</div>
+            <div *ngIf="menuForm.get('prix')?.errors?.['min']">Le prix doit être positif.</div>
+          </div>
+        </div>
+
+        <!-- Catégorie -->
+        <div class="mb-3">
+          <label for="categorie" class="form-label">Catégorie <span class="text-danger">*</span></label>
+          <select class="form-select" id="categorie" formControlName="categorie"
+                  [ngClass]="{'is-invalid': menuForm.get('categorie')?.invalid && menuForm.get('categorie')?.touched}">
+            <option value="" disabled>Sélectionnez une catégorie</option>
+            <option *ngFor="let categorie of categories" [value]="categorie">{{ categorie }}</option>
+          </select>
+          <div *ngIf="menuForm.get('categorie')?.invalid && menuForm.get('categorie')?.touched" class="invalid-feedback">
+            La catégorie est requise.
+          </div>
+        </div>
+
+        <!-- Disponible -->
+        <div class="mb-3 form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="disponible" formControlName="disponible">
+          <label class="form-check-label" for="disponible">Disponible</label>
+        </div>
+
+        <!-- Image -->
+        <div class="mb-3">
+          <label for="image" class="form-label">Image du menu</label>
+          <input type="file" class="form-control" id="image" (change)="onFileSelected($event)" accept="image/*">
+
+          <!-- Aperçu de l'image -->
+          <div *ngIf="previewUrl" class="mt-3">
+            <p>Aperçu :</p>
+            <img [src]="previewUrl" class="img-thumbnail" style="max-height: 200px;">
+          </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="d-flex justify-content-between mt-4">
+          <button type="button" class="btn btn-outline-secondary" routerLink="/admin/menus">
+            <i class="bi bi-arrow-left me-1"></i> Annuler
+          </button>
+          <button type="submit" class="btn btn-danger" [disabled]="isSubmitting || menuForm.invalid">
+            <span *ngIf="!isSubmitting">
+              <i class="bi bi-save me-1"></i> Enregistrer
+            </span>
+            <span *ngIf="isSubmitting">
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              Enregistrement...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
